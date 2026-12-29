@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14060d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>测测你的 SM 属性 · 亲密关系性格测试</title>
+  <style>
+    :root {
+      --bg-top: #260a18;
+      --bg-mid: #16060f;
+      --bg-bot: #0b0308;
+      --card-bg: rgba(34, 11, 23, 0.72);
+      --card-border: rgba(244, 211, 158, 0.22);
+      --opt-bg: rgba(255, 255, 255, 0.045);
+      --opt-border: rgba(244, 211, 158, 0.14);
+      --rose: #f24a7e;
+      --rose-deep: #d92d68;
+      --rose-glow: rgba(242, 74, 126, 0.42);
+      --gold: #f4d39e;
+      --gold-dim: rgba(244, 211, 158, 0.68);
+      --text: #faf3f6;
+      --muted: rgba(242, 224, 232, 0.62);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-bot);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Velvet Ambient Background */
+    .velvet-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 6%, rgba(164, 32, 82, 0.32), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 85% 82%, rgba(196, 52, 102, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 15% 70%, rgba(244, 211, 158, 0.08), transparent 60%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 16px) 18px calc(var(--safe-bottom) + 28px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeRise 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.is-active {
+      display: flex;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Sound Button */
+    .sound-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--safe-bottom) + 18px);
+      z-index: 30;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(24, 9, 17, 0.86);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ================= COVER SCREEN ================= */
+    #screen-cover {
+      justify-content: center;
+      gap: 18px;
+      padding-top: 8px;
+    }
+
+    .cover-card {
+      border-radius: 26px;
+      padding: 30px 22px 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(242, 74, 126, 0.15), transparent 55%),
+        var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .cover-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .crown-svg {
+      width: 32px;
+      height: 24px;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(244, 211, 158, 0.45));
+    }
+
+    .cover-title {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .cover-title .sm-em {
+      font-style: italic;
+      background: linear-gradient(135deg, #ff6c9c 0%, #f24a7e 55%, #ff8cb2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-right: 2px;
+    }
+
+    .cover-sub {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .vs-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .vs-s {
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--rose);
+      text-shadow: 0 0 24px rgba(242, 74, 126, 0.42);
+      line-height: 1;
+    }
+
+    .vs-m {
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(244, 211, 158, 0.34);
+      line-height: 1;
+    }
+
+    .vs-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: rgba(244, 211, 158, 0.65);
+    }
+
+    .vs-mid::before, .vs-mid::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: rgba(244, 211, 158, 0.28);
+    }
+
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      color: rgba(250, 240, 244, 0.86);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 158, 0.28);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d82b66 0%, #f24a7e 52%, #ff638e 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      box-shadow: 0 12px 30px -4px var(--rose-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .cover-hint {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: rgba(242, 224, 232, 0.52);
+    }
+
+    .type-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .type-mini {
+      border-radius: 15px;
+      padding: 13px 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .type-mini-code {
+      font-size: 18px;
+      font-weight: 900;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    .type-mini-code.is-s { color: var(--rose); }
+    .type-mini-code.is-sm {
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .type-mini-code.is-m { color: var(--gold); }
+
+    .type-mini-name {
+      font-size: 11.5px;
+      color: rgba(245, 232, 238, 0.72);
+    }
+
+    .compliance-note {
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: rgba(242, 224, 232, 0.44);
+    }
+
+    /* ================= QUIZ SCREEN ================= */
+    #screen-quiz {
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+
+    .btn-back {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 158, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-back:active { transform: scale(0.95); }
+    .btn-back.is-hidden { opacity: 0; pointer-events: none; }
+
+    .quiz-progress-num {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .quiz-progress-num strong {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 8%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--rose) 100%);
+      box-shadow: 0 0 12px var(--rose-glow);
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-card {
+      border-radius: 26px;
+      padding: 24px 18px 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(14px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .quiz-card.is-switching {
+      opacity: 0.25;
+      transform: translateX(-10px);
+    }
+
+    .scene-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 158, 0.34);
+      background: rgba(244, 211, 158, 0.06);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.48;
+      color: #fff;
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--opt-border);
+      background: var(--opt-bg);
+      color: rgba(252, 245, 248, 0.92);
+      font-size: 14.5px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.985);
+    }
+
+    .opt-btn.is-selected {
+      border-color: var(--rose);
+      background: rgba(242, 74, 126, 0.18);
+      box-shadow: 0 0 22px -4px var(--rose-glow);
+      color: #fff;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 211, 158, 0.36);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn.is-selected .opt-letter {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    .quiz-foot-tip {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(242, 224, 232, 0.48);
+      margin-top: 2px;
+    }
+
+    /* ================= RESULT SCREEN ================= */
+    #screen-result {
+      gap: 14px;
+      padding-bottom: 22px;
+    }
+
+    .res-hero-card {
+      border-radius: 26px;
+      padding: 24px 20px 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(242, 74, 126, 0.22), transparent 58%),
+        var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .res-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .res-code {
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.05;
+      background: linear-gradient(120deg, #ff79a6 0%, #f24a7e 45%, #f4d39e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .res-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .res-tagline {
+      font-size: 13.5px;
+      color: var(--gold-dim);
+      margin-bottom: 18px;
+    }
+
+    /* S / M Split Bar */
+    .sm-ratio-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .sm-ratio-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .sm-ratio-labels .s-txt { color: var(--rose); }
+    .sm-ratio-labels .m-txt { color: var(--gold); }
+
+    .sm-bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(244, 211, 158, 0.85);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .sm-bar-s {
+      height: 100%;
+      background: linear-gradient(90deg, #d82b66, #ff6293);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .trait-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .trait-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 74, 126, 0.38);
+      background: rgba(242, 74, 126, 0.12);
+      color: #ffd3e2;
+    }
+
+    /* Section Cards (Radar / Analysis / Match) */
+    .res-section {
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Radar Chart Wrap */
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #radar-svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .dim-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dim-item {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .dim-item span { color: var(--muted); }
+    .dim-item strong { color: #fff; font-variant-numeric: tabular-nums; }
+
+    /* Deep Analysis Text */
+    .analysis-text {
+      font-size: 13.8px;
+      line-height: 1.76;
+      color: rgba(250, 240, 244, 0.88);
+    }
+
+    .analysis-text p + p {
+      margin-top: 10px;
+    }
+
+    .analysis-highlight {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(244, 211, 158, 0.08);
+      border-left: 3px solid var(--gold);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #f8e5c5;
+    }
+
+    /* Best Match Box */
+    .match-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(242, 74, 126, 0.14), rgba(244, 211, 158, 0.07));
+      border: 1px solid rgba(242, 74, 126, 0.34);
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .match-partner {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .match-score {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(242, 74, 126, 0.24);
+      border: 1px solid var(--rose);
+      color: #ffd1e1;
+    }
+
+    .match-desc {
+      font-size: 13px;
+      line-height: 1.64;
+      color: rgba(250, 240, 244, 0.84);
+    }
+
+    .match-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .match-mini {
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .match-mini-k {
+      font-size: 11px;
+      color: var(--gold-dim);
+      margin-bottom: 4px;
+    }
+
+    .match-mini-v {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    /* Result Action Buttons */
+    .res-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 158, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    /* ================= POSTER MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 2, 5, 0.88);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .poster-modal {
+      width: 100%;
+      max-width: 360px;
+      max-height: 92dvh;
+      border-radius: 22px;
+      padding: 16px;
+      background: #1b0812;
+      border: 1px solid rgba(244, 211, 158, 0.3);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .poster-modal-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .poster-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .poster-img {
+      width: 100%;
+      max-height: 62dvh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 211, 158, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .poster-hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 18px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 80;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(28, 9, 19, 0.95);
+      border: 1px solid var(--rose);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="velvet-bg"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <!-- SCREEN 1: COVER -->
+    <section class="screen is-active" id="screen-cover">
+      <div class="cover-card">
+        <div class="cover-kicker">性格小测试</div>
+        <svg class="crown-svg" viewBox="0 0 40 30" fill="none" aria-hidden="true">
+          <path d="M4 22L2 7L12 14L20 3L28 14L38 7L36 22H4Z" fill="#f4d39e" fill-opacity="0.9"/>
+          <rect x="4" y="24.5" width="32" height="3" rx="1.5" fill="#f4d39e"/>
+          <circle cx="2" cy="5.5" r="2" fill="#f4d39e"/>
+          <circle cx="20" cy="2" r="2.2" fill="#ff79a6"/>
+          <circle cx="38" cy="5.5" r="2" fill="#f4d39e"/>
+        </svg>
+
+        <h1 class="cover-title">测测你的<br /><span class="sm-em">SM</span>属性</h1>
+        <p class="cover-sub">在心跳加速与呼吸交错的暗昧瞬间，<br />你是天生掌舵者，还是让人想偏爱的乖乖牌？</p>
+
+        <div class="vs-row" aria-hidden="true">
+          <span class="vs-s">S</span>
+          <span class="vs-mid">VS</span>
+          <span class="vs-m">M</span>
+        </div>
+
+        <div class="meta-pills">
+          <span class="meta-pill">12 道场景题</span>
+          <span class="meta-pill">全点选</span>
+          <span class="meta-pill">四维雷达报告</span>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-start">开始测试</button>
+        <div class="cover-hint">凭第一直觉选，别想太久</div>
+      </div>
+
+      <div class="type-preview-grid">
+        <div class="type-mini">
+          <div class="type-mini-code is-s">S</div>
+          <div class="type-mini-name">强势主导</div>
+        </div>
+        <div class="type-mini">
+          <div class="type-mini-code is-s">S</div>
+          <div class="type-mini-name">温柔掌控</div>
+        </div>
+        <div class="type-mini">
+          <div class="type-mini-code is-sm">S/M</div>
+          <div class="type-mini-name">双面反差</div>
+        </div>
+        <div class="type-mini">
+          <div class="type-mini-code is-m">M</div>
+          <div class="type-mini-name">乖巧顺从</div>
+        </div>
+      </div>
+
+      <div class="compliance-note">
+        娱乐向亲密性格测试，结果仅供参考<br />
+        相处之道：尊重、沟通、边界感最重要
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-top">
+        <button type="button" class="btn-back is-hidden" id="btn-prev">← 上一题</button>
+        <div class="quiz-progress-num"><strong id="q-num">1</strong> / 12</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="scene-tag" id="q-scene">场景 01 · 夜约</div>
+        <h2 class="question-text" id="q-title">题目加载中...</h2>
+        <div class="options-list" id="q-options"></div>
+      </div>
+
+      <div class="quiz-foot-tip">点选后自动进入下一题 · 凭心跳直觉作答</div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section class="screen" id="screen-result">
+      <div class="res-hero-card">
+        <div class="res-kicker">✦ 你的亲密关系隐藏属性 ✦</div>
+        <div class="res-code" id="res-code">S/M</div>
+        <div class="res-name" id="res-name">双面反差</div>
+        <div class="res-tagline" id="res-tagline">白日清冷掌局，入夜只向心动者低头</div>
+
+        <div class="sm-ratio-box">
+          <div class="sm-ratio-labels">
+            <span class="s-txt">主导 S · <span id="res-s-pct">58%</span></span>
+            <span class="m-txt"><span id="res-m-pct">42%</span> · 顺从 M</span>
+          </div>
+          <div class="sm-bar-track">
+            <div class="sm-bar-s" id="res-s-bar" style="width:58%;"></div>
+          </div>
+        </div>
+
+        <div class="trait-pills" id="res-traits"></div>
+      </div>
+
+      <!-- Radar Section -->
+      <div class="res-section">
+        <div class="sec-head">
+          <div class="sec-title">✦ 四维亲密属性雷达图</div>
+          <div class="sec-sub">基于 12 场景加权模型</div>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radar-svg" viewBox="0 0 300 240"></svg>
+          <div class="dim-grid" id="dim-grid"></div>
+        </div>
+      </div>
+
+      <!-- Analysis Section -->
+      <div class="res-section">
+        <div class="sec-head">
+          <div class="sec-title">✦ 深度性格解码</div>
+          <div class="sec-sub">心理底色 & 心动开关</div>
+        </div>
+        <div class="analysis-text" id="res-analysis"></div>
+        <div class="analysis-highlight" id="res-switch-line"></div>
+      </div>
+
+      <!-- Best Compatibility Match -->
+      <div class="res-section">
+        <div class="sec-head">
+          <div class="sec-title">✦ 最佳匹配属性</div>
+          <div class="sec-sub">天生张力 CP 推荐</div>
+        </div>
+        <div class="match-box">
+          <div class="match-card">
+            <div class="match-top">
+              <span class="match-partner" id="match-best-name">M · 乖巧顺从</span>
+              <span class="match-score" id="match-best-score">契合度 96%</span>
+            </div>
+            <div class="match-desc" id="match-best-desc"></div>
+          </div>
+          <div class="match-sub-row">
+            <div class="match-mini">
+              <div class="match-mini-k">高能拉扯搭档</div>
+              <div class="match-mini-v" id="match-second"></div>
+            </div>
+            <div class="match-mini">
+              <div class="match-mini-k">最忌相处雷区</div>
+              <div class="match-mini-v" id="match-avoid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="res-actions">
+        <button type="button" class="btn-primary" id="btn-save-poster">一键生成结果分享卡片 ✦</button>
+        <button type="button" class="btn-ghost" id="btn-retest">重新测一次 ↻</button>
+      </div>
+
+      <div class="compliance-note" style="margin-top:4px;">
+        娱乐向亲密性格测试，结果仅供参考<br />
+        相处之道：尊重、沟通、边界感最重要
+      </div>
+    </section>
+  </div>
+
+  <!-- Sound Toggle -->
+  <button type="button" class="sound-fab" id="btn-sound" aria-label="音效开关" title="音效开关">🔊</button>
+
+  <!-- Share Poster Modal -->
+  <div class="modal-backdrop" id="modal-poster">
+    <div class="poster-modal">
+      <div class="poster-modal-head">
+        <span>✦ 专属结果分享卡片</span>
+        <button type="button" class="poster-close" id="btn-close-poster">×</button>
+      </div>
+      <img class="poster-img" id="poster-img" alt="SM属性测试结果分享卡" />
+      <div class="poster-hint">手机端长按图片直接存相册 · 电脑端点击下方下载</div>
+      <button type="button" class="btn-primary" id="btn-download-poster" style="height:44px;font-size:15px;">保存高清分享卡 (PNG)</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PSYCHOMETRICALLY BALANCED 12-QUESTION BANK (HIGH ROMANTIC TENSION)
+    //    4 Dimensions x 3 Questions = 12 Questions
+    //    Counterbalanced: Each archetype (s_hard, s_soft, switch, m) appears
+    //    EXACTLY 3 times in A, 3 in B, 3 in C, and 3 in D.
+    // =========================================================================
+    const QUESTIONS = [
+      // --- 维度一：约会与暗昧节奏主导 (Q1 - Q3) ---
+      {
+        scene: "场景 01 · 微醺夜约",
+        dim: "control",
+        title: "昏暗的爵士酒馆里，今晚从选座、点酒到微醺后的下一站，你更享受？",
+        options: [
+          { type: "s_hard", text: "全程由我定调，你只管微醺放松，跟着我的节奏走" },
+          { type: "s_soft", text: "挑你最爱的口味点好，悄无声息把气氛引导到我想要的距离" },
+          { type: "switch", text: "上半场我控场照顾你，微醺后倒很期待你反过来牵着我走" },
+          { type: "m",      text: "全交给你安排，看你游刃有余的样子会让我瞬间心跳加速" }
+        ]
+      },
+      {
+        scene: "场景 02 · 眼神拉扯",
+        dim: "control",
+        title: "暧昧期独处时，对方突然凑得很近、盯着你的眼睛看，你的本能是？",
+        options: [
+          { type: "m",      text: "心跳瞬间漏拍、忍不住移开视线，却又舍不得往后躲" },
+          { type: "s_soft", text: "不躲也不急，唇角带着笑迎上去，看谁先在这场对视里认输" },
+          { type: "switch", text: "先故意装乖眨眨眼，等对方得意时再反客为主凑得更近" },
+          { type: "s_hard", text: "直接回望锁定对方目光，甚至伸手轻抬下巴：“看够了吗？”" }
+        ]
+      },
+      {
+        scene: "场景 03 · 距离博弈",
+        dim: "control",
+        title: "并肩走在深夜无人的街上，两个人的手背若有似无碰在一起时，你会？",
+        options: [
+          { type: "switch", text: "故意再轻碰一下试探，看对方敢不敢先一步把主动权接走" },
+          { type: "s_hard", text: "懒得绕弯子，直接自然又笃定地十指紧扣握进掌心" },
+          { type: "m",      text: "手指微微发烫不敢乱动，在心里疯狂期待对方一把牵住我" },
+          { type: "s_soft", text: "放慢脚步贴近半寸，用恰到好处的温度引对方主动勾住我" }
+        ]
+      },
+
+      // --- 维度二：张力博弈与边界掌控 (Q4 - Q6) ---
+      {
+        scene: "场景 04 · 迟到惩罚",
+        dim: "tension",
+        title: "约好见面，对方迟到了二十分钟才气喘吁吁赶来，你会怎么“治” TA？",
+        options: [
+          { type: "s_soft", text: "笑着递过水不发火，轻声说：“账先记着，今晚你怎么补？”" },
+          { type: "m",      text: "其实见到面气就消了大半，对方一抱一哄就彻底缴械投降" },
+          { type: "switch", text: "故意板着脸讨个亲密补偿，其实心里早就软了，就爱看 TA 慌" },
+          { type: "s_hard", text: "气场直接压下来明确立规矩：“这次听我安排补偿，下不为例”" }
+        ]
+      },
+      {
+        scene: "场景 05 · 刻意挑衅",
+        dim: "tension",
+        title: "对方坏笑着故意唱反调、贴近你耳边小小试探你的底线，你的反应是？",
+        options: [
+          { type: "s_hard", text: "眼神一沉直接扣住气场，低声反问：“胆子肥了，再说一遍？”" },
+          { type: "switch", text: "看心情，有时当场把对方镇住，有时故意示弱看 TA 能玩到哪步" },
+          { type: "s_soft", text: "不紧不慢陪 TA 演完，再一句轻描淡写精准戳中软肋让 TA 求饶" },
+          { type: "m",      text: "瞬间耳根发烫有点招架不住，越被这么逗反而越容易听对方的" }
+        ]
+      },
+      {
+        scene: "场景 06 · 拌嘴冷场",
+        dim: "tension",
+        title: "两人闹了点小别扭，关上门后空气安静又暗流涌动，你通常会？",
+        options: [
+          { type: "m",      text: "委屈又嘴笨，悄悄偷瞄对方脸色，满心等着 TA 走过来抱住我" },
+          { type: "s_hard", text: "稳住节奏走到对方面前把话摊开：“别躲，看着我把委屈说清”" },
+          { type: "s_soft", text: "先用温柔把情绪兜住、轻拍后背，等 TA 软下来再慢慢讲规矩" },
+          { type: "switch", text: "表面硬撑着不肯先低头，可只要对方声音一低一软我就瞬间沦陷" }
+        ]
+      },
+
+      // --- 维度三：亲密反馈与脆弱交付 (Q7 - Q9) ---
+      {
+        scene: "场景 07 · 被唤“你好乖”",
+        dim: "intimacy",
+        title: "只有两个人的昏暗空间里，对方揉着你的头发低声夸一句“你好乖”，你会？",
+        options: [
+          { type: "switch", text: "挑眉轻笑反撩：“乖？那你可还没见过我失控的另一面”" },
+          { type: "m",      text: "整个人瞬间软下来、耳尖发烫，甚至下意识往对方掌心蹭了蹭" },
+          { type: "s_hard", text: "本能不想被当成小朋友，立刻反手握住对方把主导权抢回来" },
+          { type: "s_soft", text: "眼带笑意照单全收，心里却笃定：先让你哄着，其实早拿捏住你了" }
+        ]
+      },
+      {
+        scene: "场景 08 · 深夜想念",
+        dim: "intimacy",
+        title: "凌晨一点半突然极度想见对方、想听 TA 的声音，你会怎么发信号？",
+        options: [
+          { type: "s_soft", text: "发一句点到为止的暧昧试探，勾得对方心痒难耐主动黏上来" },
+          { type: "s_hard", text: "直球发令：“现在很想你，接语音，或者穿件外套下楼见我”" },
+          { type: "m",      text: "发句软软的“睡不着，好想你呀”，满心期待对方立刻来哄我" },
+          { type: "switch", text: "有时霸道要求立刻出现，有时又傲娇发个表情等 TA 猜透我" }
+        ]
+      },
+      {
+        scene: "场景 09 · 被霸道管束",
+        dim: "intimacy",
+        title: "对方轻轻抽走你手里的手机、半霸道半心疼地催你“不许熬夜，听话”，你觉得？",
+        options: [
+          { type: "m",      text: "心脏砰砰跳还有点暗爽，被偏爱的人这样管着太有安全感了" },
+          { type: "switch", text: "平时谁管我都炸毛，但换成心尖上这个人，竟然越管越上头" },
+          { type: "s_hard", text: "嘴上吐槽管得宽，下一秒反而想把主动权夺回来反管着 TA" },
+          { type: "s_soft", text: "笑着顺毛答应下来，但真正几点睡、怎么收尾还是我说了算" }
+        ]
+      },
+
+      // --- 维度四：灵魂偏好与反差内核 (Q10 - Q12) ---
+      {
+        scene: "场景 10 · 彻底卸防",
+        dim: "core",
+        title: "高压崩溃的一天结束，关上房门面对最信任的 TA，你最真实的渴望是？",
+        options: [
+          { type: "s_hard", text: "习惯把脆弱收好，反而是把 TA 拥进怀里时，我才能找回笃定感" },
+          { type: "m",      text: "彻底交出所有防备，什么都不想思考，只想窝进怀里被全权照顾" },
+          { type: "s_soft", text: "安静靠一会儿把节奏找回来，听 TA 轻声细语讲日常就很治愈" },
+          { type: "switch", text: "白天对外人强硬到底，关上门却会在 TA 面前突然变得极度黏人" }
+        ]
+      },
+      {
+        scene: "场景 11 · 呼吸漏拍",
+        dim: "core",
+        title: "以下哪一种暧昧瞬间，最容易让你在一秒钟内彻底沦陷？",
+        options: [
+          { type: "s_soft", text: "平时清冷骄傲的人，偏偏只在我面前卸下防备、乖乖听我引导" },
+          { type: "switch", text: "旗鼓相当的极限拉扯——互相试探、互不相让，谁都可能反杀" },
+          { type: "m",      text: "对方一把替我挡住风雨，低头笃定地说：“别怕，一切听我的”" },
+          { type: "s_hard", text: "对方仰起头满眼依赖地看着我，轻声说：“交给你，我很安心”" }
+        ]
+      },
+      {
+        scene: "场景 12 · 终极隐喻",
+        dim: "core",
+        title: "在绝对信任与尊重的亲密关系里，最让你沉迷的灵魂脚本是？",
+        options: [
+          { type: "switch", text: "「双向驯服」——白天各自为王，私下轮流做彼此的掌舵人与猫" },
+          { type: "s_soft", text: "「丝绒引力」——无需强迫，只用温柔和偏爱便让 TA 心甘情愿臣服" },
+          { type: "s_hard", text: "「绝对领航」——由我定节奏、护周全，把心爱的人圈进我的安全区" },
+          { type: "m",      text: "「安心交付」——在唯一信任的人面前卸下盔甲，放心把节奏交给 TA" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. RESULT ARCHETYPES & COMPATIBILITY MATRIX
+    // =========================================================================
+    const ARCHETYPES = {
+      s_hard: {
+        code: "S",
+        name: "强势主导",
+        tagline: "天生掌舵者 · 笃定偏爱与极强保护欲",
+        traits: ["气场控场", "直球偏爱", "极强保护欲", "边界清晰"],
+        analysis: [
+          "你在亲密关系里拥有极高的「情绪锚定力」与主导本能。比起模棱两可的猜测，你更喜欢把节奏稳稳握在手里——安排好约会的每一处细节，在对方犹豫或脆弱时果断替 TA 撑腰。",
+          "你的主导感并不冰冷，反而带着炽热的占有欲与责任感：你享受被喜欢的人全心信赖、仰望和依赖的瞬间，一旦认定一个人，就会把对方护进自己的安全领地。"
+        ],
+        switchLine: "✦ 隐藏心动开关：对方平时独立有主见，却只在你面前瞬间软下来、红着耳朵说“听你的”。",
+        matchBest: {
+          name: "M · 乖巧顺从",
+          score: "契合度 97%",
+          desc: "天生的黄金互补！你的果断兜底正好接住 TA 对安全感的全部渴望，TA 毫无保留的信任与仰慕又能瞬间点燃你的保护欲与多巴胺。"
+        },
+        matchSecond: "S/M · 双面反差（旗鼓相当的极限拉扯）",
+        avoid: "同样寸步不让、缺乏沟通的硬碰硬关系",
+        posterQuote: "“不必慌张，把节奏交给我就好。”"
+      },
+      s_soft: {
+        code: "S",
+        name: "温柔掌控",
+        tagline: "丝绒引力场 · 润物细无声的氛围猎手",
+        traits: ["温柔拿捏", "高情商引导", "眼神拉扯", "暗藏掌控欲"],
+        analysis: [
+          "你是最高阶的「温柔掌控型」——从不用大声或强硬去压制对方，而是擅长用恰到好处的偏爱、洞悉人心的洞察力和暧昧的留白，让对方不知不觉完全跟着你的节奏走。",
+          "外人常觉得你温和好说话，但只有真正走近你的人才知道，你内心底线极稳、原则清晰。你最迷人的地方在于：既能把对方宠得毫无防备，又能用一句话轻松稳住全局。"
+        ],
+        switchLine: "✦ 隐藏心动开关：看穿对方那点小心思却不点破，笑着逗到 TA 自己耳根发烫主动投降。",
+        matchBest: {
+          name: "S/M · 双面反差",
+          score: "契合度 96%",
+          desc: "绝佳的灵魂博弈！反差型最吃“温柔引导”这一套，你的从容与包容能让 TA 彻底卸下白天那层硬壳，在你面前展露只属于你的柔软一面。"
+        },
+        matchSecond: "M · 乖巧顺从（甜度爆表的宠溺养成）",
+        avoid: "过于木讷迟钝、读不懂你暧昧留白的人",
+        posterQuote: "“我从不强迫，只是刚好让你心甘情愿。”"
+      },
+      switch: {
+        code: "S/M",
+        name: "双面反差",
+        tagline: "白日清冷掌局 · 入夜只向心动者低头",
+        traits: ["极致反差感", "慕强体质", "拉扯天花板", "双面切换"],
+        analysis: [
+          "你身上藏着最让人上头的「双面张力」。面对不够强的人，你会自动切到主导模式、冷静又果断；可一旦遇上气场比你更稳、能真正接住你情绪的人，你内心柔软依赖的那一面就会瞬间被唤醒。",
+          "你不是没有主见，而是极度看重「势均力敌的棋逢对手」。单一的服从或单向的掌控都会让你觉得无聊，只有有来有往的眼神试探与角色互换，才能持续点燃你的心动。"
+        ],
+        switchLine: "✦ 隐藏心动开关：白天你独自撑起所有风暴，关上门后却想在唯一偏爱的人面前做回一只猫。",
+        matchBest: {
+          name: "S · 温柔掌控",
+          score: "契合度 95%",
+          desc: "懂你锋芒也接得住你脆弱的灵魂伴侣！TA 既欣赏你独立强势的魅力，又能在你疲惫时用温柔把主动权接过去，让你安心切换成黏人小孩。"
+        },
+        matchSecond: "S/M · 双面反差（今晚谁占上风全凭本事）",
+        avoid: "一成不变、毫无情绪张力的平淡流水账",
+        posterQuote: "“对世界强硬到底，只在你怀里偶尔投降。”"
+      },
+      m: {
+        code: "M",
+        name: "乖巧顺从",
+        tagline: "高信任交付型 · 温柔治愈的偏爱收割机",
+        traits: ["极致治愈感", "高共情力", "安心交付", "偏爱上头"],
+        analysis: [
+          "你的「顺从」绝不是软弱，而是一种极稀缺的「高信任交付能力」。你在关系里敏锐、真诚、情绪反馈极好——只要感受到对方稳稳的偏爱与安全感，你就能卸下所有防备，把最柔软纯粹的一面交出来。",
+          "在快节奏又充满算计的成年人世界里，你这种「愿意被照顾、被引领，并用满眼崇拜和温柔回馈对方」的特质极具杀伤力，极容易激起伴侣最深层的保护欲与责任感。"
+        ],
+        switchLine: "✦ 隐藏心动开关：对方不问缘由替你挡住麻烦、语气低沉而笃定地说出“别怕，有我在”。",
+        matchBest: {
+          name: "S · 强势主导",
+          score: "契合度 98%",
+          desc: "命中注定的锁死搭配！TA 天生爱规划、爱兜底、给足确定感，而你的温柔回应与全然信赖正是 TA 最大的情绪价值来源，双向奔赴甜度拉满。"
+        },
+        matchSecond: "S · 温柔掌控（被细心引导的浪漫养成）",
+        avoid: "忽冷忽热、优柔寡断、给不了确定感的人",
+        posterQuote: "“只对唯一偏爱我的人，交出全部心跳。”"
+      }
+    };
+
+    // =========================================================================
+    // 3. SOFT VELVET WEB AUDIO FEEDBACK
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playChime(freq = 520, dur = 0.14, vol = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.15, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch {}
+    }
+
+    function playRevealChord() {
+      [440, 554.37, 659.25, 880].forEach((f, i) => {
+        setTimeout(() => playChime(f, 0.28, 0.065), i * 70);
+      });
+    }
+
+    const btnSound = document.getElementById("btn-sound");
+    btnSound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      btnSound.textContent = soundEnabled ? "🔊" : "🔇";
+      if (soundEnabled) playChime(600, 0.12);
+    });
+
+    // =========================================================================
+    // 4. QUIZ ENGINE & SCIENTIFIC SCORING
+    // =========================================================================
+    const screenCover = document.getElementById("screen-cover");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+    const quizCard = document.getElementById("quiz-card");
+    const btnPrev = document.getElementById("btn-prev");
+    const qNumEl = document.getElementById("q-num");
+    const progressFill = document.getElementById("progress-fill");
+    const qSceneEl = document.getElementById("q-scene");
+    const qTitleEl = document.getElementById("q-title");
+    const qOptionsEl = document.getElementById("q-options");
+
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null); // stores selected option index (0-3)
+    let advancing = false;
+    let latestResult = null;
+    let latestPosterUrl = "";
+
+    function showScreen(name) {
+      screenCover.classList.toggle("is-active", name === "cover");
+      screenQuiz.classList.toggle("is-active", name === "quiz");
+      screenResult.classList.toggle("is-active", name === "result");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderQuestion(idx, animate = false) {
+      const q = QUESTIONS[idx];
+      const applyContent = () => {
+        qNumEl.textContent = idx + 1;
+        progressFill.style.width = `${((idx + 1) / QUESTIONS.length) * 100}%`;
+        btnPrev.classList.toggle("is-hidden", idx === 0);
+        qSceneEl.textContent = q.scene;
+        qTitleEl.textContent = q.title;
+
+        qOptionsEl.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          if (answers[idx] === optIdx) btn.classList.add("is-selected");
+          btn.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => handleSelectOption(idx, optIdx, btn));
+          qOptionsEl.appendChild(btn);
+        });
+      };
+
+      if (animate) {
+        quizCard.classList.add("is-switching");
+        setTimeout(() => {
+          applyContent();
+          quizCard.classList.remove("is-switching");
+        }, 145);
+      } else {
+        applyContent();
+      }
+    }
+
+    function handleSelectOption(qIdx, optIdx, btnEl) {
+      if (advancing) return;
+      advancing = true;
+      answers[qIdx] = optIdx;
+      qOptionsEl.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("is-selected"));
+      btnEl.classList.add("is-selected");
+      playChime(480 + optIdx * 45, 0.12, 0.075);
+
+      setTimeout(() => {
+        advancing = false;
+        if (qIdx + 1 < QUESTIONS.length) {
+          currentIdx = qIdx + 1;
+          renderQuestion(currentIdx, true);
+        } else {
+          computeAndShowResult();
+        }
+      }, 240);
+    }
+
+    btnPrev.addEventListener("click", () => {
+      if (advancing || currentIdx <= 0) return;
+      playChime(390, 0.1, 0.06);
+      currentIdx -= 1;
+      renderQuestion(currentIdx, true);
+    });
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      playChime(560, 0.16, 0.08);
+      currentIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion(0, false);
+      showScreen("quiz");
+    });
+
+    document.getElementById("btn-retest").addEventListener("click", () => {
+      playChime(500, 0.14, 0.07);
+      currentIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      showScreen("cover");
+    });
+
+    function computeAndShowResult() {
+      const counts = { s_hard: 0, s_soft: 0, switch: 0, m: 0 };
+      let domScore = 0; // range -24 .. +24
+
+      answers.forEach((optIdx, qIdx) => {
+        const opt = QUESTIONS[qIdx].options[optIdx ?? 0];
+        counts[opt.type] += 1;
+        if (opt.type === "s_hard") domScore += 2;
+        else if (opt.type === "s_soft") domScore += 1;
+        else if (opt.type === "m") domScore -= 2;
+      });
+
+      // Compute S% vs M% (clamped 12%..88% for natural psychological realism)
+      const rawSPct = Math.round(((domScore + 24) / 48) * 100);
+      const sPct = Math.max(12, Math.min(88, rawSPct));
+      const mPct = 100 - sPct;
+
+      // Cross-polarity contrast indicator (picked both high-S and high-M)
+      const polarityConflict = Math.min(counts.s_hard, counts.m);
+
+      // Determine archetype
+      let typeKey = "switch";
+      if (counts.switch >= 5 || polarityConflict >= 3) {
+        typeKey = "switch";
+      } else if (domScore >= 8 && counts.s_hard >= counts.s_soft) {
+        typeKey = "s_hard";
+      } else if (domScore >= 4) {
+        typeKey = "s_soft";
+      } else if (domScore <= -6) {
+        typeKey = "m";
+      } else {
+        // Middle zone: break ties thoughtfully
+        if (counts.switch >= 3 || (counts.s_hard + counts.s_soft > 0 && counts.m > 0)) {
+          typeKey = "switch";
+        } else if (domScore >= 0) {
+          typeKey = counts.s_hard > counts.s_soft ? "s_hard" : "s_soft";
+        } else {
+          typeKey = "m";
+        }
+      }
+
+      // 4 Radar Dimensions (36 .. 98)
+      const clampDim = v => Math.max(36, Math.min(98, Math.round(v)));
+      const dims = [
+        {
+          label: "主导掌控力",
+          val: clampDim(38 + counts.s_hard * 11.5 + counts.s_soft * 4.5 + counts.switch * 2.5)
+        },
+        {
+          label: "暧昧引导力",
+          val: clampDim(42 + counts.s_soft * 11 + counts.switch * 5.5 + counts.s_hard * 3)
+        },
+        {
+          label: "双面反差度",
+          val: clampDim(38 + counts.switch * 11.5 + polarityConflict * 14 + Math.min(counts.s_soft, counts.m) * 4)
+        },
+        {
+          label: "信任交付感",
+          val: clampDim(38 + counts.m * 11.5 + counts.switch * 4.5 + counts.s_soft * 2)
+        }
+      ];
+
+      latestResult = {
+        typeKey,
+        arch: ARCHETYPES[typeKey],
+        sPct,
+        mPct,
+        dims
+      };
+
+      renderResultView(latestResult);
+      showScreen("result");
+      playRevealChord();
+    }
+
+    function renderResultView(res) {
+      const { arch, sPct, mPct, dims } = res;
+      document.getElementById("res-code").textContent = arch.code;
+      document.getElementById("res-name").textContent = arch.name;
+      document.getElementById("res-tagline").textContent = arch.tagline;
+      document.getElementById("res-s-pct").textContent = `${sPct}%`;
+      document.getElementById("res-m-pct").textContent = `${mPct}%`;
+      document.getElementById("res-s-bar").style.width = `${sPct}%`;
+
+      const traitsEl = document.getElementById("res-traits");
+      traitsEl.innerHTML = arch.traits.map(t => `<span class="trait-pill"># ${t}</span>`).join("");
+
+      const analysisEl = document.getElementById("res-analysis");
+      analysisEl.innerHTML = arch.analysis.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("res-switch-line").textContent = arch.switchLine;
+
+      document.getElementById("match-best-name").textContent = arch.matchBest.name;
+      document.getElementById("match-best-score").textContent = arch.matchBest.score;
+      document.getElementById("match-best-desc").textContent = arch.matchBest.desc;
+      document.getElementById("match-second").textContent = arch.matchSecond;
+      document.getElementById("match-avoid").textContent = arch.avoid;
+
+      renderRadarSvg(dims);
+
+      const dimGrid = document.getElementById("dim-grid");
+      dimGrid.innerHTML = dims.map(d => `
+        <div class="dim-item">
+          <span>${d.label}</span>
+          <strong>${d.val}</strong>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 5. FOUR-AXIS RADAR CHART (SVG FOR LIVE VIEW)
+    // =========================================================================
+    function renderRadarSvg(dims) {
+      const svg = document.getElementById("radar-svg");
+      const cx = 150, cy = 120, maxR = 76;
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+      const pt = (r, a) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+
+      let html = `
+        <defs>
+          <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f24a7e" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#f4d39e" stop-opacity="0.35" />
+          </linearGradient>
+        </defs>
+      `;
+
+      // Concentric diamond webs
+      [0.25, 0.5, 0.75, 1].forEach(level => {
+        const pts = angles.map(a => pt(maxR * level, a).join(",")).join(" ");
+        html += `<polygon points="${pts}" fill="none" stroke="rgba(244,211,158,${level === 1 ? 0.28 : 0.13})" stroke-width="1" />`;
+      });
+
+      // Axes
+      angles.forEach(a => {
+        const [x, y] = pt(maxR, a);
+        html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(244,211,158,0.18)" stroke-width="1" />`;
+      });
+
+      // Data polygon
+      const dataPts = dims.map((d, i) => pt((d.val / 100) * maxR, angles[i]));
+      html += `<polygon points="${dataPts.map(p => p.join(",")).join(" ")}" fill="url(#radarGrad)" stroke="#ff6c9c" stroke-width="2.2" />`;
+
+      // Vertices & Labels
+      const labelOffsets = [
+        [0, -16, "middle"],
+        [14, 4, "start"],
+        [0, 22, "middle"],
+        [-14, 4, "end"]
+      ];
+      dims.forEach((d, i) => {
+        const [vx, vy] = dataPts[i];
+        const [lx, ly] = pt(maxR, angles[i]);
+        const [ox, oy, anchor] = labelOffsets[i];
+        html += `<circle cx="${vx}" cy="${vy}" r="4.2" fill="#f4d39e" stroke="#1b0712" stroke-width="1.6" />`;
+        html += `<text x="${lx + ox}" y="${ly + oy}" text-anchor="${anchor}" fill="#f8e8d0" font-size="12" font-weight="700">${d.label}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. HIGH-RES 9:16 SHARE POSTER GENERATOR (1080 x 1920 CANVAS PNG)
+    // =========================================================================
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxW, lineH, maxLines = 4) {
+      const chars = Array.from(text);
+      let line = "";
+      let lines = [];
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = ch;
+          if (lines.length >= maxLines) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineH));
+      return y + lines.length * lineH;
+    }
+
+    function buildSharePosterDataUrl(res) {
+      const W = 1080, H = 1920;
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext("2d");
+      const { arch, sPct, mPct, dims } = res;
+
+      // 1. Velvet background gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#2b0a1a");
+      bg.addColorStop(0.5, "#17050f");
+      bg.addColorStop(1, "#0a0207");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Ambient glows
+      const glow1 = ctx.createRadialGradient(W * 0.5, H * 0.14, 20, W * 0.5, H * 0.14, 520);
+      glow1.addColorStop(0, "rgba(242, 74, 126, 0.32)");
+      glow1.addColorStop(1, "transparent");
+      ctx.fillStyle = glow1;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow2 = ctx.createRadialGradient(W * 0.82, H * 0.78, 20, W * 0.82, H * 0.78, 460);
+      glow2.addColorStop(0, "rgba(244, 211, 158, 0.14)");
+      glow2.addColorStop(1, "transparent");
+      ctx.fillStyle = glow2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer gold hairline frame
+      roundRectPath(ctx, 48, 56, W - 96, H - 112, 42);
+      ctx.strokeStyle = "rgba(244, 211, 158, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Header kicker
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f4d39e";
+      ctx.font = "600 30px 'PingFang SC', -apple-system, sans-serif";
+      ctx.fillText("✦  亲 密 关 系 隐 藏 属 性 报 告  ✦", W / 2, 138);
+
+      // Big Code (S / M / S/M)
+      const codeGrad = ctx.createLinearGradient(W * 0.35, 190, W * 0.65, 310);
+      codeGrad.addColorStop(0, "#ff7ba7");
+      codeGrad.addColorStop(0.5, "#f24a7e");
+      codeGrad.addColorStop(1, "#f4d39e");
+      ctx.fillStyle = codeGrad;
+      ctx.font = "italic 900 132px 'SF Pro Display', -apple-system, sans-serif";
+      ctx.fillText(arch.code, W / 2, 294);
+
+      // Type Name & Tagline
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 66px 'PingFang SC', -apple-system, sans-serif";
+      ctx.fillText(arch.name, W / 2, 386);
+
+      ctx.fillStyle = "rgba(244, 211, 158, 0.8)";
+      ctx.font = "500 31px 'PingFang SC', -apple-system, sans-serif";
+      ctx.fillText(arch.tagline, W / 2, 444);
+
+      // S / M Split Bar Box
+      roundRectPath(ctx, 96, 488, W - 192, 128, 28);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ff6c9c";
+      ctx.font = "800 30px 'PingFang SC', sans-serif";
+      ctx.fillText(`主导 S  ${sPct}%`, 136, 538);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#f4d39e";
+      ctx.fillText(`${mPct}%  顺从 M`, W - 136, 538);
+
+      // Bar track
+      const barX = 136, barY = 566, barW = W - 272, barH = 22;
+      roundRectPath(ctx, barX, barY, barW, barH, 11);
+      ctx.fillStyle = "#f4d39e";
+      ctx.fill();
+
+      roundRectPath(ctx, barX, barY, barW * (sPct / 100), barH, 11);
+      const sGrad = ctx.createLinearGradient(barX, barY, barX + barW, barY);
+      sGrad.addColorStop(0, "#d82b66");
+      sGrad.addColorStop(1, "#ff6c9c");
+      ctx.fillStyle = sGrad;
+      ctx.fill();
+
+      // Trait pills
+      ctx.textAlign = "center";
+      ctx.font = "600 26px 'PingFang SC', sans-serif";
+      const pillY = 668;
+      const totalGap = 18;
+      const pillWidths = arch.traits.map(t => ctx.measureText(`# ${t}`).width + 44);
+      const rowW = pillWidths.reduce((a, b) => a + b, 0) + totalGap * (arch.traits.length - 1);
+      let curX = (W - rowW) / 2;
+      arch.traits.forEach((t, i) => {
+        const pw = pillWidths[i];
+        roundRectPath(ctx, curX, pillY - 34, pw, 50, 25);
+        ctx.fillStyle = "rgba(242, 74, 126, 0.16)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(242, 74, 126, 0.45)";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.fillStyle = "#ffd7e5";
+        ctx.fillText(`# ${t}`, curX + pw / 2, pillY);
+        curX += pw + totalGap;
+      });
+
+      // Radar Card Box
+      roundRectPath(ctx, 96, 728, W - 192, 466, 32);
+      ctx.fillStyle = "rgba(38, 12, 26, 0.72)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(244, 211, 158, 0.24)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const rcx = W / 2, rcy = 962, rMax = 154;
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+      // Concentric diamonds
+      [0.25, 0.5, 0.75, 1].forEach(lv => {
+        ctx.beginPath();
+        angles.forEach((a, i) => {
+          const px = rcx + Math.cos(a) * rMax * lv;
+          const py = rcy + Math.sin(a) * rMax * lv;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = `rgba(244, 211, 158, ${lv === 1 ? 0.34 : 0.15})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Axes
+      angles.forEach(a => {
+        ctx.beginPath();
+        ctx.moveTo(rcx, rcy);
+        ctx.lineTo(rcx + Math.cos(a) * rMax, rcy + Math.sin(a) * rMax);
+        ctx.strokeStyle = "rgba(244, 211, 158, 0.2)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Polygon
+      const polyPts = dims.map((d, i) => [
+        rcx + Math.cos(angles[i]) * rMax * (d.val / 100),
+        rcy + Math.sin(angles[i]) * rMax * (d.val / 100)
+      ]);
+      ctx.beginPath();
+      polyPts.forEach(([px, py], i) => {
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      const polyFill = ctx.createLinearGradient(rcx - rMax, rcy - rMax, rcx + rMax, rcy + rMax);
+      polyFill.addColorStop(0, "rgba(242, 74, 126, 0.58)");
+      polyFill.addColorStop(1, "rgba(244, 211, 158, 0.36)");
+      ctx.fillStyle = polyFill;
+      ctx.fill();
+      ctx.strokeStyle = "#ff6c9c";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Vertices + Labels
+      const pLabels = [
+        [0, -28, "center"],
+        [24, 10, "left"],
+        [0, 44, "center"],
+        [-24, 10, "right"]
+      ];
+      dims.forEach((d, i) => {
+        const [vx, vy] = polyPts[i];
+        ctx.beginPath();
+        ctx.arc(vx, vy, 9, 0, Math.PI * 2);
+        ctx.fillStyle = "#f4d39e";
+        ctx.fill();
+        ctx.strokeStyle = "#1b0712";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const lx = rcx + Math.cos(angles[i]) * rMax + pLabels[i][0];
+        const ly = rcy + Math.sin(angles[i]) * rMax + pLabels[i][1];
+        ctx.textAlign = pLabels[i][2];
+        ctx.fillStyle = "#f8e8d0";
+        ctx.font = "700 28px 'PingFang SC', sans-serif";
+        ctx.fillText(`${d.label} ${d.val}`, lx, ly);
+      });
+
+      // Quote Ribbon
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ff9bbd";
+      ctx.font = "italic 600 32px 'PingFang SC', sans-serif";
+      ctx.fillText(arch.posterQuote, W / 2, 1268);
+
+      // Best Match Card
+      roundRectPath(ctx, 96, 1312, W - 192, 336, 32);
+      const matchBg = ctx.createLinearGradient(96, 1312, W - 96, 1648);
+      matchBg.addColorStop(0, "rgba(242, 74, 126, 0.2)");
+      matchBg.addColorStop(1, "rgba(244, 211, 158, 0.08)");
+      ctx.fillStyle = matchBg;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(242, 74, 126, 0.42)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f4d39e";
+      ctx.font = "700 26px 'PingFang SC', sans-serif";
+      ctx.fillText("✦ 最佳匹配属性", 140, 1368);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 44px 'PingFang SC', sans-serif";
+      ctx.fillText(arch.matchBest.name, 140, 1432);
+
+      // Match badge
+      roundRectPath(ctx, W - 332, 1390, 192, 52, 26);
+      ctx.fillStyle = "rgba(242, 74, 126, 0.3)";
+      ctx.fill();
+      ctx.strokeStyle = "#f24a7e";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffd7e5";
+      ctx.font = "800 26px 'PingFang SC', sans-serif";
+      ctx.fillText(arch.matchBest.score, W - 236, 1425);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(252, 240, 245, 0.88)";
+      ctx.font = "500 28px 'PingFang SC', sans-serif";
+      wrapText(ctx, arch.matchBest.desc, 140, 1492, W - 280, 44, 3);
+
+      // Footer
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(244, 211, 158, 0.56)";
+      ctx.font = "500 24px 'PingFang SC', sans-serif";
+      ctx.fillText("SM 属性性格小测试 · 12 道亲密场景四维解码", W / 2, 1742);
+
+      ctx.fillStyle = "rgba(242, 224, 232, 0.38)";
+      ctx.font = "400 22px 'PingFang SC', sans-serif";
+      ctx.fillText("娱乐向性格测试，仅供参考 · 相处之道：尊重、沟通、边界感最重要", W / 2, 1790);
+
+      return c.toDataURL("image/png");
+    }
+
+    // Poster Modal Controls
+    const modalPoster = document.getElementById("modal-poster");
+    const posterImg = document.getElementById("poster-img");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("is-show");
+      setTimeout(() => t.classList.remove("is-show"), 2000);
+    }
+
+    document.getElementById("btn-save-poster").addEventListener("click", () => {
+      if (!latestResult) return;
+      playChime(640, 0.16, 0.08);
+      latestPosterUrl = buildSharePosterDataUrl(latestResult);
+      posterImg.src = latestPosterUrl;
+      modalPoster.classList.add("is-open");
+    });
+
+    document.getElementById("btn-close-poster").addEventListener("click", () => {
+      modalPoster.classList.remove("is-open");
+    });
+
+    modalPoster.addEventListener("click", e => {
+      if (e.target === modalPoster) modalPoster.classList.remove("is-open");
+    });
+
+    document.getElementById("btn-download-poster").addEventListener("click", () => {
+      if (!latestPosterUrl || !latestResult) return;
+      const a = document.createElement("a");
+      a.href = latestPosterUrl;
+      a.download = `sm-personality-${latestResult.typeKey}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("结果分享卡已保存 ✦");
+    });
+  </script>
+</body>
+</html>
